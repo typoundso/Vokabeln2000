@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vokabeln">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#e8e5df">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>2000 Wörter Englisch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Archivo:wdth,wght@112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, ermutigend, sachlich – ein Lernwerkzeug für jeden Tag
+   IDEA: der Karteikasten nach Leitner – Karteikarten wandern Fach für Fach nach hinten
+   PICTURE: der Kasten mit fünf Fächern, Kartenstapel wachsen sichtbar; dazu die Karte selbst
+   COLOUR and TYPE: Karteikarten-Weiss, Signalrot der Kopflinie, Linienblau; Archivo breit für Titel/Zahlen, Atkinson Hyperlegible für Wörter
+   LAYOUT: eine Spalte, oben Kasten + Start-Knopf, darunter 20 Lektionen, dann Wörterliste */
+:root{color-scheme:light dark;
+--bg:light-dark(#e8e5df,#141416);--ink:light-dark(#18181a,#efece6);--mut:light-dark(#5f5c57,#a6a29b);
+--card:light-dark(#ffffff,#222226);--line:light-dark(#cfd9ee,#2f3647);--red:#d8352a;--blue:light-dark(#2753c4,#7d9cf0);
+--box:light-dark(#c9b79a,#3a332a);--box2:light-dark(#b39f80,#2c261f);--ok:light-dark(#1f7a4a,#5fd39a);--rule:light-dark(#d6d2ca,#2c2c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:980px;margin:auto}
+.sub{color:var(--mut);margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--red);color:#fff;font-weight:700;font-size:19px;min-height:56px;padding:0 26px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+/* Karteikasten */
+.kasten{margin:24px 0 20px;background:linear-gradient(var(--box),var(--box2));border-radius:14px;padding:16px 14px 0;box-shadow:0 14px 28px -18px #0008;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}
+.fach{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:190px;position:relative}
+.stapel{width:100%;background:repeating-linear-gradient(var(--card) 0 5px,var(--rule) 5px 6px);border-radius:6px 6px 0 0;border-top:4px solid var(--red);transition:height .5s;min-height:6px;box-shadow:0 -1px 0 #0001}
+.fach .num{font-size:clamp(18px,3.4vw,26px);margin-bottom:4px}
+.fach small{position:absolute;bottom:-28px;font-size:13px;color:var(--mut);white-space:nowrap}
+.kasten-foot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 14px 6px;margin-bottom:22px;height:30px}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.go label{color:var(--mut);font-size:15px;display:flex;gap:8px;align-items:center}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:0 10px}
+.meter{height:10px;background:var(--rule);border-radius:6px;overflow:hidden;margin:18px 0 6px}.meter i{display:block;height:100%;background:var(--ok);transition:width .5s}
+/* Lektionen */
+.lek{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lk{background:var(--card);border-radius:10px;padding:12px 14px;text-align:left;border-top:4px solid var(--red);color:var(--ink);min-height:auto;display:block}
+.lk b{display:block;font-size:16px}.lk span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .meter{margin:10px 0 0;height:6px}
+/* Liste */
+input[type=search]{font:inherit;font-size:16px;width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:0 14px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+td,th{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:400}
+td.n{color:var(--mut);text-align:right;width:3.5em;font-variant-numeric:tabular-nums}td.b{width:4.5em;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.more{margin-top:12px}
+.foot{color:var(--mut);font-size:14px}
+/* Lernansicht */
+#study{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5;padding:max(14px,env(safe-area-inset-top)) max(5vw,14px) max(14px,env(safe-area-inset-bottom))}
+#study.on{display:flex}
+.top{display:flex;align-items:center;gap:12px;max-width:640px;width:100%;margin:0 auto}
+.top .meter{flex:1;margin:0}
+.top .cnt{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;white-space:nowrap}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;perspective:1400px;max-width:640px;width:100%;margin:12px auto}
+.kk{position:relative;width:100%;height:min(52vh,340px);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);cursor:pointer}
+.kk.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border-radius:14px;box-shadow:0 18px 40px -22px #0009;
+background-image:linear-gradient(var(--card) 0 64px,transparent 64px),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);
+border-top:6px solid var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .lang{position:absolute;top:14px;left:18px;font-size:13px;color:var(--mut)}
+.face .box{position:absolute;top:14px;right:18px;font-size:13px;color:var(--mut)}
+.word{font-size:clamp(30px,7vw,52px);font-weight:700;line-height:1.1;overflow-wrap:anywhere;background:var(--card);padding:0 8px;border-radius:6px}
+.small{font-size:clamp(17px,3vw,20px);color:var(--mut);margin-top:12px;background:var(--card);padding:0 8px;border-radius:6px}
+.hint{position:absolute;bottom:14px;font-size:14px;color:var(--mut)}
+.speak{position:absolute;bottom:10px;right:12px;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--blue);display:grid;place-items:center}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;width:100%;margin:0 auto}
+.act button{min-height:60px;font-size:18px;font-weight:700}
+.no{background:var(--card);color:var(--red);border:2px solid var(--red)}
+.yes{background:var(--ok);color:light-dark(#fff,#0b1f14)}
+.show{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.done{text-align:center;max-width:480px;margin:auto}
+.done .num{font-size:64px;color:var(--ok);line-height:1}
+.dlg{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:9;padding:16px}.dlg.on{display:grid}
+.dlg div{background:var(--card);border-radius:14px;padding:22px;max-width:380px}
+.dlg p{margin:0 0 16px}.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:600px){.fach{height:140px}.fach small{font-size:11px}.act button{font-size:16px}table{font-size:15px}td.b{display:none}th.b{display:none}}
+@media(prefers-reduced-motion:reduce){.kk,.stapel,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-top:max(24px,calc(env(safe-area-inset-top) + 12px))"><div class="wrap">
+  <h1>2000 Wörter Englisch</h1>
+  <p class="sub" id="sum">Die wichtigsten Wörter, nach Häufigkeit geordnet – mit Karteikasten-Wiederholung.</p>
+  <div class="kasten" id="kasten" aria-label="Karteikasten"></div>
+  <div class="kasten-foot" id="kfoot" aria-hidden="true"></div>
+  <div class="go">
+    <button class="primary" id="today">Heute lernen</button>
+    <label>Neue Wörter pro Tag
+      <select id="limit"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label>
+    <label>Richtung
+      <select id="dir"><option value="ed">Englisch → Deutsch</option><option value="de">Deutsch → Englisch</option><option value="mix">gemischt</option></select></label>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="allbar" style="width:0"></i></div>
+  <p class="sub" id="allTxt"></p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>20 Lektionen à 100 Wörter</h2>
+  <div class="lek" id="lek"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Wörterliste</h2>
+  <input type="search" id="q" placeholder="Suchen, englisch oder deutsch …" aria-label="Wörter suchen">
+  <table><thead><tr><th class="n">#</th><th>Englisch</th><th>Deutsch</th><th class="b">Fach</th></tr></thead><tbody id="list"></tbody></table>
+  <button class="ghost more" id="more">Mehr anzeigen</button>
+  <p class="foot" style="margin-top:28px">Fach 1–5: Wer eine Karte weiss, schiebt sie ein Fach weiter. Wiederholt wird nach 1, 3, 7, 16 und 35 Tagen. Wer sie nicht weiss, holt sie zurück in Fach 1. Der Fortschritt wird in diesem Browser gespeichert. <button class="ghost" id="reset" style="margin-left:6px">Fortschritt zurücksetzen</button></p>
+</div></section>
+
+<div id="study" role="dialog" aria-label="Lernen">
+  <div class="top"><button class="ghost" id="close" aria-label="Schliessen">✕</button><div class="meter"><i id="sbar" style="width:0"></i></div><span class="cnt" id="scnt"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="act" id="act"></div>
+</div>
+<div class="dlg" id="dlg"><div><p>Den ganzen Lernfortschritt wirklich löschen?</p><div class="row"><button class="ghost" id="dno">Abbrechen</button><button class="primary" id="dyes" style="font-size:17px;min-height:44px">Löschen</button></div></div></div>
+
+<script>
+{
+const RAW=`the|der, die, das
+be|sein
+and|und
+of|von
+a|ein, eine
+in|in
+to|zu
+have|haben
+it|es
+I|ich
+that|dass; das
+for|für
+you|du; Sie
+he|er
+with|mit
+on|auf
+do|tun, machen
+say|sagen
+this|dies, diese(r)
+they|sie (Plural)
+at|an, bei
+but|aber
+we|wir
+his|sein (Besitz)
+from|von, aus
+not|nicht
+by|von, durch
+she|sie (Singular)
+or|oder
+as|als, wie
+what|was
+go|gehen
+their|ihr (Plural)
+can|können
+who|wer
+get|bekommen
+if|wenn, ob
+would|würde
+her|ihr; sie
+all|alle
+my|mein
+make|machen
+about|über, etwa
+know|wissen, kennen
+will|werden (Zukunft)
+up|hinauf, oben
+one|eins
+time|die Zeit; das Mal
+there|dort; es gibt
+year|das Jahr
+so|so, also
+think|denken
+when|wann; wenn, als
+which|welche(r)
+them|sie, ihnen
+some|einige, etwas
+me|mich, mir
+people|die Leute
+take|nehmen
+out|hinaus, draussen
+into|in (hinein)
+just|gerade, nur
+see|sehen
+him|ihn, ihm
+your|dein; Ihr
+come|kommen
+could|könnte
+now|jetzt
+than|als (Vergleich)
+like|mögen; wie
+other|andere(r)
+how|wie
+then|dann
+its|sein, ihr (Sache)
+our|unser
+two|zwei
+more|mehr
+these|diese
+want|wollen
+way|der Weg; die Art
+look|schauen
+first|erste(r); zuerst
+also|auch
+new|neu
+because|weil
+day|der Tag
+use|benutzen
+no|nein; kein
+man|der Mann
+find|finden
+here|hier
+thing|das Ding, die Sache
+give|geben
+many|viele
+well|gut; nun
+only|nur
+those|jene
+tell|erzählen, sagen
+very|sehr
+even|sogar
+back|zurück; der Rücken
+any|irgendein
+good|gut
+woman|die Frau
+through|durch
+us|uns
+life|das Leben
+child|das Kind
+work|arbeiten; die Arbeit
+down|hinunter, unten
+may|dürfen; mögen
+after|nach
+should|sollte
+call|rufen, anrufen
+world|die Welt
+over|über
+school|die Schule
+still|noch, immer noch
+try|versuchen
+last|letzte(r); dauern
+ask|fragen
+need|brauchen
+too|auch; zu (sehr)
+feel|fühlen
+three|drei
+state|der Staat; der Zustand
+never|nie
+become|werden
+between|zwischen
+high|hoch
+really|wirklich
+something|etwas
+most|die meisten; am meisten
+another|ein anderer, noch ein
+family|die Familie
+own|eigen; besitzen
+leave|verlassen, gehen
+put|legen, stellen
+old|alt
+while|während
+mean|bedeuten, meinen
+keep|behalten
+student|der Student, die Studentin
+why|warum
+let|lassen
+great|grossartig
+same|gleich, derselbe
+big|gross
+group|die Gruppe
+begin|beginnen
+seem|scheinen
+country|das Land
+help|helfen; die Hilfe
+talk|reden
+where|wo
+turn|drehen; abbiegen
+problem|das Problem
+every|jede(r)
+start|anfangen; der Start
+hand|die Hand
+might|könnte, mag
+show|zeigen
+part|der Teil
+against|gegen
+place|der Ort, der Platz
+such|solch
+again|wieder
+few|wenige
+case|der Fall
+week|die Woche
+company|die Firma
+system|das System
+each|jede(r)
+right|richtig; rechts
+program|das Programm
+hear|hören
+question|die Frage
+during|während
+play|spielen
+government|die Regierung
+run|rennen, laufen
+small|klein
+number|die Zahl, die Nummer
+off|weg, aus
+always|immer
+move|bewegen; umziehen
+night|die Nacht
+live|leben, wohnen
+point|der Punkt; zeigen
+believe|glauben
+hold|halten
+today|heute
+bring|bringen
+happen|passieren
+next|nächste(r)
+without|ohne
+before|vor; bevor
+large|gross
+million|die Million
+must|müssen
+home|das Zuhause
+under|unter
+water|das Wasser
+room|das Zimmer, der Raum
+write|schreiben
+mother|die Mutter
+area|das Gebiet
+national|national
+money|das Geld
+story|die Geschichte
+young|jung
+fact|die Tatsache
+month|der Monat
+different|verschieden
+lot|die Menge; viel
+study|lernen, studieren
+book|das Buch
+eye|das Auge
+job|die Stelle, der Job
+word|das Wort
+business|das Geschäft
+issue|die Angelegenheit
+side|die Seite
+kind|die Art; freundlich
+four|vier
+head|der Kopf
+far|weit
+black|schwarz
+long|lang
+both|beide
+little|klein; wenig
+house|das Haus
+yes|ja
+since|seit
+provide|bereitstellen
+service|der Dienst
+around|um, herum
+friend|der Freund, die Freundin
+important|wichtig
+father|der Vater
+sit|sitzen
+away|weg
+until|bis
+power|die Macht, die Kraft
+hour|die Stunde
+game|das Spiel
+often|oft
+yet|noch; doch
+line|die Linie, die Zeile
+political|politisch
+end|das Ende; beenden
+among|unter (mehreren)
+ever|je, jemals
+stand|stehen
+bad|schlecht
+lose|verlieren
+however|jedoch
+member|das Mitglied
+pay|bezahlen
+law|das Gesetz
+meet|treffen
+car|das Auto
+city|die Stadt
+almost|fast
+include|einschliessen
+continue|fortsetzen
+set|setzen; das Set
+later|später
+community|die Gemeinschaft
+much|viel
+name|der Name
+five|fünf
+once|einmal
+white|weiss
+least|am wenigsten
+president|der Präsident
+learn|lernen
+real|echt
+change|ändern; die Änderung
+team|das Team, die Mannschaft
+minute|die Minute
+best|beste(r)
+several|mehrere
+idea|die Idee
+kid|das Kind
+body|der Körper
+information|die Information
+nothing|nichts
+ago|vor (zeitlich)
+lead|führen
+social|sozial
+understand|verstehen
+whether|ob
+watch|beobachten; die Uhr
+together|zusammen
+follow|folgen
+parent|der Elternteil
+stop|anhalten, aufhören
+face|das Gesicht
+anything|irgendetwas
+create|erschaffen
+public|öffentlich
+already|schon, bereits
+speak|sprechen
+others|andere
+read|lesen
+level|die Ebene, das Niveau
+allow|erlauben
+add|hinzufügen
+office|das Büro
+spend|ausgeben; verbringen
+door|die Tür
+health|die Gesundheit
+person|die Person
+art|die Kunst
+sure|sicher
+war|der Krieg
+history|die Geschichte (Vergangenheit)
+party|die Party; die Partei
+within|innerhalb
+grow|wachsen
+result|das Ergebnis
+open|öffnen; offen
+morning|der Morgen
+walk|gehen, spazieren
+reason|der Grund
+low|niedrig
+win|gewinnen
+research|die Forschung
+girl|das Mädchen
+guy|der Typ, der Kerl
+early|früh
+food|das Essen
+moment|der Moment
+himself|sich (selbst)
+air|die Luft
+teacher|der Lehrer, die Lehrerin
+force|die Kraft; zwingen
+offer|anbieten; das Angebot
+enough|genug
+education|die Bildung
+across|über, quer durch
+although|obwohl
+remember|sich erinnern
+foot|der Fuss
+second|zweite(r); die Sekunde
+boy|der Junge
+maybe|vielleicht
+toward|in Richtung
+able|fähig
+age|das Alter
+policy|die Richtlinie, die Politik
+everything|alles
+love|lieben; die Liebe
+process|der Prozess
+music|die Musik
+including|einschliesslich
+consider|bedenken, erwägen
+appear|erscheinen
+actually|eigentlich, tatsächlich
+buy|kaufen
+probably|wahrscheinlich
+human|menschlich; der Mensch
+wait|warten
+serve|dienen, servieren
+market|der Markt
+die|sterben
+send|schicken
+expect|erwarten
+sense|der Sinn
+build|bauen
+stay|bleiben
+fall|fallen; der Herbst
+nation|die Nation
+plan|der Plan; planen
+cut|schneiden
+college|die Hochschule
+interest|das Interesse
+death|der Tod
+course|der Kurs
+someone|jemand
+experience|die Erfahrung
+behind|hinter
+reach|erreichen
+local|örtlich, lokal
+kill|töten
+six|sechs
+remain|bleiben
+effect|die Wirkung
+yeah|ja
+suggest|vorschlagen
+class|die Klasse
+control|kontrollieren
+raise|erhöhen, heben
+care|die Sorge, die Pflege
+perhaps|vielleicht
+late|spät
+hard|hart; schwierig
+field|das Feld
+else|sonst
+pass|vorbeigehen; bestehen
+former|ehemalig
+sell|verkaufen
+major|bedeutend
+sometimes|manchmal
+require|erfordern
+along|entlang
+development|die Entwicklung
+themselves|sich (selbst)
+report|der Bericht; berichten
+role|die Rolle
+better|besser
+economic|wirtschaftlich
+effort|die Anstrengung
+decide|entscheiden
+rate|die Rate
+strong|stark
+possible|möglich
+heart|das Herz
+drug|das Medikament; die Droge
+leader|der Anführer, die Leitung
+light|das Licht; leicht
+voice|die Stimme
+wife|die Ehefrau
+whole|ganz
+police|die Polizei
+mind|der Verstand; etwas dagegen haben
+finally|endlich, schliesslich
+pull|ziehen
+return|zurückkehren
+free|frei; gratis
+military|militärisch
+price|der Preis
+less|weniger
+according|gemäss
+decision|die Entscheidung
+explain|erklären
+son|der Sohn
+hope|hoffen; die Hoffnung
+develop|entwickeln
+view|die Ansicht, der Blick
+relationship|die Beziehung
+carry|tragen
+town|die Stadt, der Ort
+road|die Strasse
+drive|fahren
+arm|der Arm
+true|wahr
+federal|bundesstaatlich
+break|brechen; die Pause
+difference|der Unterschied
+thank|danken
+receive|erhalten
+value|der Wert
+international|international
+building|das Gebäude
+action|die Handlung
+full|voll
+model|das Modell
+join|beitreten, sich anschliessen
+season|die Jahreszeit, die Saison
+society|die Gesellschaft
+tax|die Steuer
+director|der Direktor, die Direktorin
+position|die Position
+player|der Spieler, die Spielerin
+agree|zustimmen
+especially|besonders
+record|aufnehmen; der Rekord
+pick|pflücken, auswählen
+wear|tragen (Kleidung)
+paper|das Papier
+special|besonders
+space|der Raum, der Weltraum
+ground|der Boden
+form|die Form; das Formular
+support|unterstützen
+event|das Ereignis
+official|offiziell
+whose|wessen
+matter|die Angelegenheit; wichtig sein
+everyone|jeder, alle
+center|das Zentrum
+couple|das Paar
+site|der Standort
+project|das Projekt
+hit|schlagen, treffen
+base|die Basis
+activity|die Aktivität
+star|der Stern
+table|der Tisch
+court|das Gericht
+produce|herstellen
+eat|essen
+teach|unterrichten
+oil|das Öl
+half|halb; die Hälfte
+situation|die Situation
+easy|leicht, einfach
+cost|kosten; die Kosten
+industry|die Industrie
+figure|die Zahl; die Figur
+street|die Strasse
+image|das Bild
+itself|sich (selbst)
+phone|das Telefon
+either|einer von beiden; auch nicht
+data|die Daten
+cover|bedecken; der Umschlag
+quite|ziemlich
+picture|das Bild
+clear|klar
+practice|die Übung; üben
+piece|das Stück
+land|das Land; landen
+recent|kürzlich
+describe|beschreiben
+product|das Produkt
+doctor|der Arzt, die Ärztin
+wall|die Wand, die Mauer
+patient|der Patient; geduldig
+worker|der Arbeiter, die Arbeiterin
+news|die Nachrichten
+test|der Test; testen
+movie|der Film
+certain|bestimmt, sicher
+north|der Norden
+personal|persönlich
+simply|einfach, bloss
+third|dritte(r)
+technology|die Technologie
+catch|fangen
+step|der Schritt
+baby|das Baby
+computer|der Computer
+type|der Typ; tippen
+attention|die Aufmerksamkeit
+draw|zeichnen
+film|der Film
+tree|der Baum
+source|die Quelle
+red|rot
+nearly|beinahe
+organization|die Organisation
+choose|wählen
+cause|verursachen; die Ursache
+hair|die Haare
+century|das Jahrhundert
+evidence|der Beweis
+window|das Fenster
+difficult|schwierig
+listen|zuhören
+soon|bald
+culture|die Kultur
+billion|die Milliarde
+chance|die Chance
+brother|der Bruder
+energy|die Energie
+period|der Zeitraum
+summer|der Sommer
+realize|erkennen, merken
+hundred|hundert
+available|verfügbar
+plant|die Pflanze; pflanzen
+likely|wahrscheinlich
+opportunity|die Gelegenheit
+term|der Begriff
+short|kurz
+letter|der Brief; der Buchstabe
+condition|der Zustand; die Bedingung
+choice|die Wahl
+single|einzeln; ledig
+rule|die Regel
+daughter|die Tochter
+administration|die Verwaltung
+south|der Süden
+husband|der Ehemann
+floor|der Boden; das Stockwerk
+campaign|die Kampagne
+material|das Material
+population|die Bevölkerung
+economy|die Wirtschaft
+medical|medizinisch
+hospital|das Spital, das Krankenhaus
+church|die Kirche
+close|schliessen; nah
+thousand|tausend
+risk|das Risiko
+current|aktuell
+fire|das Feuer
+future|die Zukunft
+wrong|falsch
+involve|beteiligen
+defense|die Verteidigung
+anyone|irgendjemand
+increase|zunehmen; die Zunahme
+security|die Sicherheit
+bank|die Bank
+myself|mich (selbst)
+certainly|sicherlich
+west|der Westen
+sport|der Sport
+board|das Brett; der Vorstand
+seek|suchen
+per|pro
+subject|das Thema; das Fach
+officer|der Beamte; der Offizier
+private|privat
+rest|die Ruhe; der Rest
+behavior|das Verhalten
+deal|der Handel; umgehen mit
+performance|die Leistung
+fight|kämpfen
+throw|werfen
+top|die Spitze; oberste(r)
+quickly|schnell
+past|die Vergangenheit; vorbei
+goal|das Ziel
+bed|das Bett
+order|bestellen; die Reihenfolge
+author|der Autor, die Autorin
+fill|füllen
+represent|vertreten, darstellen
+focus|sich konzentrieren
+foreign|ausländisch, fremd
+drop|fallen lassen
+blood|das Blut
+upon|auf
+agency|die Agentur
+push|drücken, schieben
+nature|die Natur
+color|die Farbe
+recently|kürzlich
+store|der Laden; speichern
+reduce|reduzieren
+sound|der Klang; klingen
+note|die Notiz; bemerken
+fine|gut, fein; die Busse
+near|nahe
+movement|die Bewegung
+page|die Seite (Buch)
+enter|eintreten
+share|teilen
+common|üblich, gemeinsam
+poor|arm
+natural|natürlich
+race|das Rennen
+concern|die Sorge; betreffen
+series|die Serie
+significant|bedeutend
+similar|ähnlich
+hot|heiss
+language|die Sprache
+usually|normalerweise
+response|die Antwort, die Reaktion
+dead|tot
+rise|steigen
+animal|das Tier
+factor|der Faktor
+decade|das Jahrzehnt
+article|der Artikel
+shoot|schiessen
+east|der Osten
+save|retten; sparen
+seven|sieben
+artist|der Künstler, die Künstlerin
+scene|die Szene
+stock|der Vorrat; die Aktie
+career|die Karriere
+despite|trotz
+central|zentral
+eight|acht
+thus|somit
+treatment|die Behandlung
+beyond|jenseits
+happy|glücklich
+exactly|genau
+protect|schützen
+approach|der Ansatz; sich nähern
+lie|lügen; liegen
+size|die Grösse
+dog|der Hund
+fund|der Fonds; finanzieren
+serious|ernst
+occur|vorkommen
+media|die Medien
+ready|bereit
+sign|das Zeichen; unterschreiben
+thought|der Gedanke
+list|die Liste
+individual|einzeln; die Einzelperson
+simple|einfach
+quality|die Qualität
+pressure|der Druck
+accept|akzeptieren
+answer|die Antwort; antworten
+resource|die Ressource
+identify|identifizieren
+left|links; übrig
+meeting|die Sitzung
+determine|bestimmen
+prepare|vorbereiten
+disease|die Krankheit
+whatever|was auch immer
+success|der Erfolg
+argue|streiten, argumentieren
+cup|die Tasse
+particularly|besonders
+amount|die Menge, der Betrag
+ability|die Fähigkeit
+staff|das Personal
+recognize|erkennen
+indicate|anzeigen
+character|der Charakter; die Figur
+growth|das Wachstum
+loss|der Verlust
+degree|der Grad; der Abschluss
+wonder|sich fragen
+attack|angreifen; der Angriff
+herself|sich (selbst)
+region|die Region
+television|das Fernsehen
+box|die Schachtel, die Kiste
+training|das Training, die Ausbildung
+pretty|hübsch; ziemlich
+trade|der Handel
+election|die Wahl
+everybody|jeder
+physical|körperlich
+lay|legen
+general|allgemein
+feeling|das Gefühl
+standard|der Standard
+bill|die Rechnung
+message|die Nachricht
+fail|scheitern
+outside|draussen
+arrive|ankommen
+analysis|die Analyse
+benefit|der Nutzen
+sex|das Geschlecht
+forward|vorwärts
+lawyer|der Anwalt, die Anwältin
+present|anwesend; das Geschenk
+section|der Abschnitt
+environmental|ökologisch
+glass|das Glas
+skill|die Fähigkeit
+sister|die Schwester
+professor|der Professor, die Professorin
+operation|die Operation, der Betrieb
+financial|finanziell
+crime|das Verbrechen
+stage|die Bühne; die Phase
+ok|okay
+compare|vergleichen
+authority|die Behörde; die Autorität
+miss|verpassen; vermissen
+design|das Design; entwerfen
+sort|die Sorte; sortieren
+act|handeln
+ten|zehn
+knowledge|das Wissen
+gun|die Waffe
+station|der Bahnhof, die Station
+blue|blau
+strategy|die Strategie
+clearly|eindeutig
+discuss|besprechen
+indeed|in der Tat
+truth|die Wahrheit
+song|das Lied
+example|das Beispiel
+democratic|demokratisch
+check|prüfen
+environment|die Umwelt
+leg|das Bein
+dark|dunkel
+various|verschiedene
+rather|eher, lieber
+laugh|lachen
+guess|raten, schätzen
+executive|die Führungskraft
+prove|beweisen
+hang|hängen
+entire|gesamt
+rock|der Fels
+forget|vergessen
+claim|behaupten
+remove|entfernen
+manager|der Manager, die Managerin
+enjoy|geniessen
+network|das Netzwerk
+legal|rechtlich, legal
+religious|religiös
+cold|kalt; die Erkältung
+final|endgültig
+main|Haupt-
+science|die Wissenschaft
+green|grün
+memory|die Erinnerung; das Gedächtnis
+card|die Karte
+above|über, oberhalb
+seat|der Sitz
+cell|die Zelle
+establish|gründen
+nice|nett, schön
+trial|der Prozess; der Versuch
+expert|der Experte, die Expertin
+spring|der Frühling
+firm|die Firma; fest
+radio|das Radio
+visit|besuchen
+management|die Leitung
+avoid|vermeiden
+imagine|sich vorstellen
+tonight|heute Abend
+huge|riesig
+ball|der Ball
+finish|beenden
+yourself|dich (selbst)
+theory|die Theorie
+impact|die Auswirkung
+respond|antworten, reagieren
+statement|die Aussage
+maintain|aufrechterhalten
+charge|die Gebühr; aufladen
+popular|beliebt
+traditional|traditionell
+onto|auf
+reveal|enthüllen
+direction|die Richtung
+weapon|die Waffe
+employee|der Angestellte, die Angestellte
+cultural|kulturell
+contain|enthalten
+peace|der Frieden
+pain|der Schmerz
+apply|anwenden; sich bewerben
+measure|messen
+wide|breit
+shake|schütteln
+fly|fliegen
+interview|das Interview, das Vorstellungsgespräch
+manage|leiten; schaffen
+chair|der Stuhl
+fish|der Fisch
+particular|bestimmt, besonders
+camera|die Kamera
+structure|die Struktur
+politics|die Politik
+perform|aufführen, leisten
+bit|das bisschen
+weight|das Gewicht
+suddenly|plötzlich
+discover|entdecken
+candidate|der Kandidat, die Kandidatin
+production|die Produktion
+treat|behandeln
+trip|die Reise, der Ausflug
+evening|der Abend
+affect|beeinflussen
+inside|drinnen
+conference|die Konferenz
+unit|die Einheit
+style|der Stil
+adult|der Erwachsene
+worry|sich sorgen
+range|die Bandbreite
+mention|erwähnen
+deep|tief
+edge|der Rand, die Kante
+specific|spezifisch
+writer|der Schriftsteller, die Schriftstellerin
+trouble|der Ärger, die Schwierigkeit
+necessary|notwendig
+throughout|überall in
+challenge|die Herausforderung
+fear|die Angst; fürchten
+shoulder|die Schulter
+institution|die Institution
+middle|die Mitte
+sea|das Meer
+dream|der Traum; träumen
+bar|die Bar; die Stange
+beautiful|schön
+property|das Eigentum
+instead|stattdessen
+improve|verbessern
+stuff|das Zeug
+anyway|jedenfalls
+customer|der Kunde, die Kundin
+somebody|jemand
+kitchen|die Küche
+garden|der Garten
+river|der Fluss
+mountain|der Berg
+lake|der See
+island|die Insel
+forest|der Wald
+weather|das Wetter
+rain|der Regen; regnen
+snow|der Schnee
+wind|der Wind
+sun|die Sonne
+moon|der Mond
+sky|der Himmel
+cloud|die Wolke
+winter|der Winter
+autumn|der Herbst
+Monday|der Montag
+Tuesday|der Dienstag
+Wednesday|der Mittwoch
+Thursday|der Donnerstag
+Friday|der Freitag
+Saturday|der Samstag
+Sunday|der Sonntag
+January|der Januar
+February|der Februar
+March|der März
+April|der April
+June|der Juni
+July|der Juli
+August|der August
+September|der September
+October|der Oktober
+November|der November
+December|der Dezember
+nine|neun
+eleven|elf
+twelve|zwölf
+twenty|zwanzig
+thirty|dreissig
+fifty|fünfzig
+zero|null
+yesterday|gestern
+tomorrow|morgen
+weekend|das Wochenende
+afternoon|der Nachmittag
+noon|der Mittag
+midnight|die Mitternacht
+clock|die Uhr
+calendar|der Kalender
+breakfast|das Frühstück
+lunch|das Mittagessen
+dinner|das Abendessen
+meal|die Mahlzeit
+bread|das Brot
+butter|die Butter
+cheese|der Käse
+milk|die Milch
+egg|das Ei
+meat|das Fleisch
+chicken|das Huhn; das Poulet
+beef|das Rindfleisch
+pork|das Schweinefleisch
+vegetable|das Gemüse
+fruit|die Frucht, das Obst
+apple|der Apfel
+potato|die Kartoffel
+tomato|die Tomate
+onion|die Zwiebel
+rice|der Reis
+salt|das Salz
+pepper|der Pfeffer
+sugar|der Zucker
+coffee|der Kaffee
+tea|der Tee
+wine|der Wein
+beer|das Bier
+juice|der Saft
+soup|die Suppe
+cake|der Kuchen
+plate|der Teller
+knife|das Messer
+fork|die Gabel
+spoon|der Löffel
+bottle|die Flasche
+restaurant|das Restaurant
+menu|die Speisekarte
+waiter|der Kellner
+hungry|hungrig
+thirsty|durstig
+cook|kochen; der Koch
+bake|backen
+taste|schmecken; der Geschmack
+smell|riechen; der Geruch
+sweet|süss
+sour|sauer
+bitter|bitter
+fresh|frisch
+delicious|köstlich
+shirt|das Hemd
+dress|das Kleid
+shoe|der Schuh
+coat|der Mantel
+jacket|die Jacke
+hat|der Hut
+trousers|die Hose
+skirt|der Rock
+sock|die Socke
+pocket|die Tasche (Kleidung)
+bag|die Tasche
+wallet|das Portemonnaie
+key|der Schlüssel
+umbrella|der Regenschirm
+glasses|die Brille
+ring|der Ring; klingeln
+cloth|der Stoff
+clothes|die Kleidung
+nose|die Nase
+mouth|der Mund
+ear|das Ohr
+tooth|der Zahn
+neck|der Hals
+finger|der Finger
+knee|das Knie
+skin|die Haut
+bone|der Knochen
+brain|das Gehirn
+stomach|der Magen
+ill|krank
+sick|krank
+healthy|gesund
+medicine|das Medikament; die Medizin
+nurse|die Pflegefachperson
+pharmacy|die Apotheke
+fever|das Fieber
+headache|die Kopfschmerzen
+injury|die Verletzung
+hurt|verletzen; wehtun
+tired|müde
+sleep|schlafen; der Schlaf
+wake|aufwachen
+bathroom|das Badezimmer
+bedroom|das Schlafzimmer
+roof|das Dach
+stairs|die Treppe
+garage|die Garage
+furniture|die Möbel
+sofa|das Sofa
+shelf|das Regal
+lamp|die Lampe
+mirror|der Spiegel
+towel|das Handtuch
+soap|die Seife
+shower|die Dusche
+bath|das Bad
+toilet|die Toilette
+sink|das Waschbecken; sinken
+fridge|der Kühlschrank
+oven|der Ofen
+apartment|die Wohnung
+flat|die Wohnung; flach
+rent|die Miete; mieten
+neighbor|der Nachbar, die Nachbarin
+village|das Dorf
+bridge|die Brücke
+square|der Platz; quadratisch
+corner|die Ecke
+museum|das Museum
+library|die Bibliothek
+shop|der Laden; einkaufen
+supermarket|der Supermarkt
+hotel|das Hotel
+airport|der Flughafen
+train|der Zug
+bus|der Bus
+plane|das Flugzeug
+ship|das Schiff
+boat|das Boot
+bicycle|das Fahrrad
+bike|das Velo, das Fahrrad
+taxi|das Taxi
+ticket|die Fahrkarte, das Ticket
+passport|der Pass
+luggage|das Gepäck
+suitcase|der Koffer
+journey|die Reise
+travel|reisen
+holiday|die Ferien, der Feiertag
+vacation|die Ferien
+tourist|der Tourist, die Touristin
+map|die Landkarte
+straight|gerade(aus)
+traffic|der Verkehr
+accident|der Unfall
+speed|die Geschwindigkeit
+fast|schnell
+slow|langsam
+quick|schnell
+arrival|die Ankunft
+departure|die Abfahrt
+delay|die Verspätung; verzögern
+platform|das Gleis
+border|die Grenze
+abroad|im Ausland
+foreigner|der Ausländer, die Ausländerin
+guest|der Gast
+invite|einladen
+invitation|die Einladung
+gift|das Geschenk
+birthday|der Geburtstag
+wedding|die Hochzeit
+marry|heiraten
+divorce|die Scheidung
+uncle|der Onkel
+aunt|die Tante
+cousin|der Cousin, die Cousine
+grandmother|die Grossmutter
+grandfather|der Grossvater
+grandchild|das Enkelkind
+nephew|der Neffe
+niece|die Nichte
+relative|der/die Verwandte
+partner|der Partner, die Partnerin
+colleague|der Kollege, die Kollegin
+boss|der Chef, die Chefin
+stranger|der Fremde
+enemy|der Feind
+crowd|die Menschenmenge
+king|der König
+queen|die Königin
+god|der Gott
+soul|die Seele
+spirit|der Geist
+faith|der Glaube
+pray|beten
+holy|heilig
+angry|wütend
+sad|traurig
+afraid|ängstlich
+proud|stolz
+surprised|überrascht
+bored|gelangweilt
+boring|langweilig
+interesting|interessant
+excited|aufgeregt
+nervous|nervös
+calm|ruhig
+quiet|leise, still
+loud|laut
+noise|der Lärm
+silence|die Stille
+smile|lächeln; das Lächeln
+cry|weinen; schreien
+shout|schreien
+whisper|flüstern
+kiss|küssen
+hug|umarmen
+joy|die Freude
+fun|der Spass
+funny|lustig
+joke|der Witz
+mood|die Stimmung
+emotion|das Gefühl
+anger|der Zorn
+shame|die Scham
+guilt|die Schuld
+lonely|einsam
+alone|allein
+friendly|freundlich
+polite|höflich
+rude|unhöflich
+honest|ehrlich
+kindness|die Freundlichkeit
+brave|mutig
+clever|klug
+smart|klug, schlau
+stupid|dumm
+wise|weise
+lazy|faul
+busy|beschäftigt
+careful|vorsichtig
+careless|unvorsichtig
+rich|reich
+cheap|billig
+expensive|teuer
+buyer|der Käufer
+seller|der Verkäufer
+sale|der Verkauf; der Ausverkauf
+receipt|die Quittung
+cash|das Bargeld
+coin|die Münze
+debt|die Schuld(en)
+loan|das Darlehen
+salary|das Gehalt, der Lohn
+income|das Einkommen
+budget|das Budget
+profit|der Gewinn
+invest|investieren
+account|das Konto
+contract|der Vertrag
+deadline|die Frist
+appointment|der Termin
+schedule|der Zeitplan
+task|die Aufgabe
+duty|die Pflicht
+tool|das Werkzeug
+machine|die Maschine
+engine|der Motor
+factory|die Fabrik
+farm|der Bauernhof
+farmer|der Bauer, die Bäuerin
+engineer|der Ingenieur, die Ingenieurin
+scientist|der Wissenschaftler
+designer|der Designer, die Designerin
+architect|der Architekt, die Architektin
+painter|der Maler, die Malerin
+musician|der Musiker, die Musikerin
+actor|der Schauspieler
+actress|die Schauspielerin
+singer|der Sänger, die Sängerin
+dancer|der Tänzer, die Tänzerin
+driver|der Fahrer, die Fahrerin
+pilot|der Pilot, die Pilotin
+soldier|der Soldat
+judge|der Richter; beurteilen
+journalist|der Journalist
+secretary|der Sekretär, die Sekretärin
+painting|das Gemälde
+drawing|die Zeichnung
+photo|das Foto
+photograph|die Fotografie
+poem|das Gedicht
+novel|der Roman
+magazine|die Zeitschrift
+newspaper|die Zeitung
+title|der Titel
+chapter|das Kapitel
+sentence|der Satz
+grammar|die Grammatik
+spell|buchstabieren
+pronounce|aussprechen
+translate|übersetzen
+dictionary|das Wörterbuch
+vocabulary|der Wortschatz
+lesson|die Lektion
+homework|die Hausaufgabe
+exam|die Prüfung
+mistake|der Fehler
+correct|richtig; korrigieren
+pupil|der Schüler, die Schülerin
+university|die Universität
+pen|der Kugelschreiber, der Stift
+pencil|der Bleistift
+desk|der Schreibtisch
+screen|der Bildschirm
+keyboard|die Tastatur
+mouse|die Maus
+internet|das Internet
+email|die E-Mail
+website|die Website
+password|das Passwort
+file|die Datei
+folder|der Ordner
+print|drucken
+download|herunterladen
+click|klicken
+battery|die Batterie, der Akku
+video|das Video
+software|die Software
+device|das Gerät
+button|der Knopf
+switch|der Schalter; wechseln
+cable|das Kabel
+plug|der Stecker
+electricity|der Strom
+gas|das Gas; das Benzin (US)
+fuel|der Treibstoff
+heat|die Hitze; heizen
+warm|warm
+cool|kühl
+wet|nass
+dry|trocken
+clean|sauber; putzen
+dirty|schmutzig
+empty|leer
+heavy|schwer
+soft|weich
+thick|dick
+thin|dünn
+narrow|eng, schmal
+tall|gross (Körper)
+fat|dick; das Fett
+round|rund
+sharp|scharf
+smooth|glatt
+rough|rau
+bright|hell
+gold|das Gold
+silver|das Silber
+iron|das Eisen; bügeln
+steel|der Stahl
+wood|das Holz
+stone|der Stein
+sand|der Sand
+metal|das Metall
+plastic|das Plastik
+leather|das Leder
+wool|die Wolle
+cotton|die Baumwolle
+yellow|gelb
+orange|orange; die Orange
+pink|rosa
+purple|violett
+brown|braun
+grey|grau
+shape|die Form
+circle|der Kreis
+triangle|das Dreieck
+cat|die Katze
+horse|das Pferd
+cow|die Kuh
+pig|das Schwein
+sheep|das Schaf
+bird|der Vogel
+insect|das Insekt
+bee|die Biene
+wolf|der Wolf
+bear|der Bär; ertragen
+flower|die Blume
+grass|das Gras
+leaf|das Blatt
+seed|der Same
+root|die Wurzel
+branch|der Ast; die Filiale
+earth|die Erde
+planet|der Planet
+ocean|der Ozean
+coast|die Küste
+beach|der Strand
+valley|das Tal
+hill|der Hügel
+desert|die Wüste
+storm|der Sturm
+ice|das Eis
+fog|der Nebel
+temperature|die Temperatur
+climate|das Klima
+achieve|erreichen
+admire|bewundern
+admit|zugeben
+advise|raten, beraten
+advice|der Rat
+afford|sich leisten
+agreement|die Vereinbarung
+aim|das Ziel; zielen
+alive|lebendig
+amazing|erstaunlich
+announce|ankündigen
+annoy|ärgern
+anybody|irgendjemand
+anywhere|irgendwo
+apart|auseinander
+apologize|sich entschuldigen
+appreciate|schätzen
+argument|der Streit; das Argument
+arrange|vereinbaren, anordnen
+arrest|verhaften
+asleep|schlafend
+attempt|der Versuch
+attend|besuchen, teilnehmen
+attitude|die Einstellung
+attract|anziehen
+audience|das Publikum
+average|der Durchschnitt; durchschnittlich
+awake|wach
+award|die Auszeichnung
+aware|bewusst
+awful|schrecklich
+background|der Hintergrund
+balance|das Gleichgewicht
+band|die Band; das Band
+basic|grundlegend
+basket|der Korb
+battle|die Schlacht
+beat|schlagen
+beauty|die Schönheit
+bell|die Glocke
+belong|gehören
+below|unter, unterhalb
+bend|biegen
+beside|neben
+besides|ausserdem
+bet|wetten
+bite|beissen
+blame|beschuldigen
+blind|blind
+block|der Block; blockieren
+blow|blasen
+boil|kochen (Wasser)
+bomb|die Bombe
+borrow|ausleihen
+bottom|der Boden, das Unterteil
+bowl|die Schüssel
+brand|die Marke
+breath|der Atem
+breathe|atmen
+brief|kurz
+broad|breit
+burn|brennen
+bury|begraben
+cancel|absagen
+capital|die Hauptstadt; das Kapital
+capture|fangen, erfassen
+celebrate|feiern
+chain|die Kette
+champion|der Meister
+channel|der Kanal
+cheek|die Wange
+chest|die Brust; die Truhe
+chief|der Chef; Haupt-
+chip|der Chip
+citizen|der Bürger, die Bürgerin
+climb|klettern
+coach|der Trainer
+collect|sammeln
+combine|kombinieren
+comfortable|bequem
+command|der Befehl
+comment|der Kommentar
+commit|begehen; sich verpflichten
+complain|sich beschweren
+complete|vollständig; vervollständigen
+complex|komplex
+concentrate|sich konzentrieren
+confidence|das Vertrauen; das Selbstvertrauen
+confirm|bestätigen
+confuse|verwirren
+connect|verbinden
+connection|die Verbindung
+conscious|bewusst
+contact|der Kontakt; kontaktieren
+content|der Inhalt; zufrieden
+contest|der Wettbewerb
+context|der Zusammenhang
+convince|überzeugen
+copy|kopieren; die Kopie
+count|zählen
+courage|der Mut
+crash|der Zusammenstoss
+crazy|verrückt
+cream|die Sahne, der Rahm
+creative|kreativ
+crisis|die Krise
+critic|der Kritiker
+criticize|kritisieren
+cross|überqueren; das Kreuz
+curious|neugierig
+cute|süss, niedlich
+cycle|der Kreislauf; Rad fahren
+damage|der Schaden; beschädigen
+dance|tanzen; der Tanz
+danger|die Gefahr
+dangerous|gefährlich
+date|das Datum; die Verabredung
+dear|lieb, teuer
+debate|die Debatte
+declare|erklären
+defeat|besiegen; die Niederlage
+defend|verteidigen
+define|definieren
+deliver|liefern
+demand|fordern; die Nachfrage
+deny|leugnen
+depend|abhängen
+depth|die Tiefe
+deserve|verdienen
+desire|der Wunsch
+destroy|zerstören
+detail|das Detail
+dig|graben
+direct|direkt
+dirt|der Schmutz
+disappear|verschwinden
+discussion|die Diskussion
+dish|das Gericht; die Schüssel
+distance|die Entfernung
+divide|teilen
+document|das Dokument
+dollar|der Dollar
+doubt|der Zweifel; zweifeln
+drag|ziehen, schleppen
+drink|trinken; das Getränk
+due|fällig
+dust|der Staub
+earn|verdienen
+easily|leicht
+edition|die Ausgabe
+effective|wirksam
+elect|wählen
+element|das Element
+emergency|der Notfall
+empire|das Reich
+employ|beschäftigen
+encourage|ermutigen
+engage|sich engagieren
+enormous|enorm
+ensure|sicherstellen
+entrance|der Eingang
+equal|gleich
+error|der Fehler
+escape|fliehen
+essential|wesentlich
+estimate|schätzen
+evil|böse
+exact|genau
+examine|untersuchen
+excellent|ausgezeichnet
+except|ausser
+exchange|austauschen; der Austausch
+excuse|die Ausrede; entschuldigen
+exercise|die Übung; trainieren
+exist|existieren
+exit|der Ausgang
+expand|erweitern
+explore|erkunden
+express|ausdrücken
+extra|zusätzlich
+extreme|extrem
+fair|fair, gerecht
+fairly|ziemlich
+fame|der Ruhm
+familiar|vertraut
+famous|berühmt
+fan|der Fan; der Ventilator
+fashion|die Mode
+fault|die Schuld; der Fehler
+favorite|Lieblings-
+feature|das Merkmal
+fee|die Gebühr
+female|weiblich
+fence|der Zaun
+fit|passen; fit
+fix|reparieren
+flag|die Flagge
+flight|der Flug
+float|schwimmen, treiben
+flow|fliessen
+fold|falten
+fool|der Narr
+forever|für immer
+forgive|vergeben
+fortune|das Glück; das Vermögen
+frame|der Rahmen
+freedom|die Freiheit
+freeze|frieren
+frequent|häufig
+friendship|die Freundschaft
+frighten|erschrecken
+front|die Vorderseite; vorne
+fully|völlig
+funeral|die Beerdigung
+furthermore|ausserdem
+gain|gewinnen
+gate|das Tor
+gather|sammeln
+gentle|sanft
+gentleman|der Herr
+ghost|das Gespenst
+giant|riesig; der Riese
+glad|froh
+global|global
+glove|der Handschuh
+gradually|allmählich
+grab|greifen
+grade|die Note; die Stufe
+grand|grossartig
+grateful|dankbar
+grave|das Grab; ernst
+greet|grüssen
+guard|der Wächter; bewachen
+guide|der Führer; führen
+habit|die Gewohnheit
+hall|die Halle, der Flur
+handle|handhaben; der Griff
+hate|hassen
+headline|die Schlagzeile
+heaven|der Himmel (religiös)
+height|die Höhe
+hell|die Hölle
+hero|der Held
+hide|verstecken
+hire|einstellen; mieten
+hobby|das Hobby
+hole|das Loch
+honey|der Honig
+honour|die Ehre
+horrible|schrecklich
+host|der Gastgeber
+household|der Haushalt
+hunt|jagen
+hurry|sich beeilen
+ignore|ignorieren
+illness|die Krankheit
+immediately|sofort
+importance|die Wichtigkeit
+impossible|unmöglich
+impress|beeindrucken
+impression|der Eindruck
+independent|unabhängig
+influence|der Einfluss; beeinflussen
+inform|informieren
+injure|verletzen
+innocent|unschuldig
+insist|bestehen auf
+instance|das Beispiel
+instruction|die Anweisung
+insurance|die Versicherung
+intend|beabsichtigen
+introduce|vorstellen
+invent|erfinden
+invention|die Erfindung
+investigate|untersuchen
+item|der Gegenstand, der Artikel
+jewel|das Juwel
+journal|die Zeitschrift; das Tagebuch
+jump|springen
+justice|die Gerechtigkeit
+keen|eifrig
+kick|treten
+kingdom|das Königreich
+knock|klopfen
+label|das Etikett
+lack|der Mangel
+lady|die Dame
+landscape|die Landschaft
+latest|neueste(r)
+launch|starten
+layer|die Schicht
+lean|sich lehnen; mager
+lend|leihen
+length|die Länge
+lift|heben; der Lift
+limit|die Grenze; begrenzen
+link|die Verbindung; verbinden
+liquid|die Flüssigkeit
+lock|das Schloss; abschliessen
+lord|der Herr
+lovely|schön, reizend
+luck|das Glück
+lucky|glücklich, Glück haben
+mad|verrückt; wütend
+magic|die Magie
+mail|die Post
+male|männlich
+mark|markieren; das Zeichen
+marriage|die Ehe
+mass|die Masse
+master|der Meister
+match|das Spiel; das Streichholz; passen
+meaning|die Bedeutung
+mental|geistig, psychisch
+mess|das Durcheinander
+method|die Methode
+mile|die Meile
+mix|mischen
+modern|modern
+moral|moralisch
+mostly|meistens
+murder|der Mord
+muscle|der Muskel
+mystery|das Rätsel
+nail|der Nagel
+neat|ordentlich
+nevertheless|trotzdem
+noble|edel
+nobody|niemand
+none|keiner
+normal|normal
+nowhere|nirgends
+object|der Gegenstand; einwenden
+obvious|offensichtlich
+occasion|die Gelegenheit, der Anlass
+odd|seltsam
+opinion|die Meinung
+opposite|gegenüber; das Gegenteil
+option|die Option
+ordinary|gewöhnlich
+original|ursprünglich
+otherwise|sonst, andernfalls
+ought|sollte
+pack|packen
+pair|das Paar
+panic|die Panik
+park|der Park; parken
+passenger|der Passagier, der Fahrgast
+path|der Pfad, der Weg
+pattern|das Muster
+pause|die Pause; pausieren
+peaceful|friedlich
+perfect|perfekt
+permit|erlauben; die Genehmigung
+pet|das Haustier
+pile|der Stapel
+pity|das Mitleid; schade
+pleasant|angenehm
+please|bitte; gefallen
+pleasure|das Vergnügen
+plenty|reichlich
+pool|das Schwimmbad
+port|der Hafen
+pour|giessen, schütten
+powerful|mächtig
+praise|loben
+precious|kostbar
+prefer|bevorzugen
+pregnant|schwanger
+presence|die Anwesenheit
+pretend|vorgeben
+prevent|verhindern
+pride|der Stolz
+priest|der Priester
+prince|der Prinz
+princess|die Prinzessin
+principle|das Prinzip
+prison|das Gefängnis
+prize|der Preis (Gewinn)
+progress|der Fortschritt
+promise|versprechen; das Versprechen
+proof|der Beweis
+proper|richtig, ordentlich
+propose|vorschlagen
+protest|protestieren
+punish|bestrafen
+purpose|der Zweck
+puzzle|das Rätsel
+quarter|das Viertel
+quit|aufhören, kündigen
+rabbit|das Kaninchen
+rapid|schnell
+rare|selten
+rarely|selten
+raw|roh
+reaction|die Reaktion
+reader|der Leser, die Leserin
+reality|die Wirklichkeit
+reasonable|vernünftig
+recipe|das Rezept
+recommend|empfehlen
+recover|sich erholen
+refuse|ablehnen
+regard|betrachten
+regret|bereuen
+regular|regelmässig
+reject|ablehnen
+relax|sich entspannen
+release|freilassen; veröffentlichen
+rely|sich verlassen
+remind|erinnern
+repair|reparieren
+repeat|wiederholen
+replace|ersetzen
+reply|antworten
+request|die Bitte; bitten
+rescue|retten
+respect|der Respekt; respektieren
+responsible|verantwortlich
+responsibility|die Verantwortung
+review|die Überprüfung; die Kritik
+reward|die Belohnung
+ride|reiten; fahren
+rob|ausrauben
+roll|rollen
+rope|das Seil
+row|die Reihe
+royal|königlich
+ruin|ruinieren
+rush|eilen
+safe|sicher
+safety|die Sicherheit
+sail|segeln
+salad|der Salat
+satisfy|befriedigen, zufriedenstellen
+scare|erschrecken
+scared|verängstigt
+scream|schreien
+search|suchen; die Suche
+secret|das Geheimnis; geheim
+select|auswählen
+sensible|vernünftig
+sensitive|empfindlich
+separate|getrennt; trennen
+settle|sich niederlassen; regeln
+severe|schwer, streng
+sew|nähen
+shade|der Schatten
+shadow|der Schatten
+shall|sollen, werden
+sheet|das Blatt; das Laken
+shine|scheinen, glänzen
+shock|der Schock
+shut|schliessen
+shy|schüchtern
+sight|der Anblick; die Sehenswürdigkeit
+signal|das Signal
+silent|still
+silly|albern
+sing|singen
+slip|ausrutschen
+smoke|rauchen; der Rauch
+snake|die Schlange
+solid|fest
+solution|die Lösung
+solve|lösen
+somehow|irgendwie
+somewhere|irgendwo
+sorry|Entschuldigung; leid tun
+spare|übrig; Ersatz-
+speech|die Rede
+split|teilen, spalten
+spoil|verderben
+spot|der Fleck; entdecken
+spread|verbreiten
+stable|stabil
+stair|die Stufe
+stamp|die Briefmarke
+stare|starren
+steal|stehlen
+stick|kleben; der Stock
+stiff|steif
+strange|seltsam
+strength|die Stärke
+stress|der Stress
+stretch|dehnen, strecken
+strict|streng
+strike|schlagen; der Streik
+struggle|kämpfen
+successful|erfolgreich
+suffer|leiden
+suggestion|der Vorschlag
+suit|der Anzug; passen
+supply|liefern; der Vorrat
+suppose|annehmen
+surface|die Oberfläche
+surprise|die Überraschung
+surround|umgeben
+survive|überleben
+suspect|verdächtigen
+swallow|schlucken
+swim|schwimmen
+symbol|das Symbol
+sympathy|das Mitgefühl
+tail|der Schwanz
+talent|das Talent
+target|das Ziel
+tear|die Träne; zerreissen
+temple|der Tempel
+tend|neigen zu
+terrible|schrecklich
+thanks|danke
+thief|der Dieb
+tie|binden; die Krawatte
+tight|eng, fest
+tiny|winzig
+tip|die Spitze; das Trinkgeld; der Tipp
+tongue|die Zunge
+tour|die Tour, die Rundreise
+tower|der Turm
+toy|das Spielzeug
+track|die Spur
+tradition|die Tradition
+translation|die Übersetzung
+transport|der Transport; transportieren
+trap|die Falle
+trust|vertrauen; das Vertrauen
+truly|wirklich, wahrhaft
+twice|zweimal
+typical|typisch
+ugly|hässlich
+unable|unfähig
+uncomfortable|unbequem
+unfortunately|leider
+unique|einzigartig
+unless|es sei denn
+unlike|anders als
+upper|obere(r)
+upset|verärgert
+upstairs|oben
+urgent|dringend
+useful|nützlich
+useless|nutzlos
+usual|üblich
+valuable|wertvoll
+victim|das Opfer
+victory|der Sieg
+violence|die Gewalt
+visible|sichtbar
+visitor|der Besucher, die Besucherin
+vote|wählen; die Stimme
+wage|der Lohn
+wander|wandern, umherstreifen
+warn|warnen
+wash|waschen
+waste|verschwenden; der Abfall
+wave|die Welle; winken
+weak|schwach
+wealth|der Reichtum
+wealthy|wohlhabend
+web|das Netz
+weigh|wiegen
+welcome|willkommen
+wheel|das Rad
+wherever|wo auch immer
+whereas|während, wohingegen
+wild|wild
+willing|bereit, gewillt
+wing|der Flügel
+wipe|wischen
+wire|der Draht
+wish|wünschen; der Wunsch
+witness|der Zeuge, die Zeugin
+wonderful|wunderbar
+wooden|hölzern
+worried|besorgt
+worse|schlechter
+worst|schlechteste(r)
+worth|wert
+wound|die Wunde
+wrap|einwickeln
+wrist|das Handgelenk
+yard|der Hof
+youth|die Jugend
+absolutely|absolut, völlig
+accurate|genau
+active|aktiv
+address|die Adresse
+advantage|der Vorteil
+adventure|das Abenteuer
+afterwards|danach
+alarm|der Alarm
+alcohol|der Alkohol
+alright|in Ordnung
+ancient|uralt, antik
+angle|der Winkel
+ankle|der Knöchel
+anniversary|der Jahrestag
+annual|jährlich
+anxious|besorgt, ängstlich
+apparently|anscheinend
+application|die Bewerbung; die Anwendung
+approve|genehmigen
+army|die Armee
+arrangement|die Vereinbarung
+assist|helfen
+assume|annehmen
+atmosphere|die Atmosphäre
+attach|befestigen; anhängen
+bakery|die Bäckerei
+bean|die Bohne
+beard|der Bart
+bedtime|die Schlafenszeit
+beginning|der Anfang
+behave|sich benehmen
+bless|segnen
+blanket|die Decke
+brick|der Backstein
+brush|die Bürste; bürsten
+bucket|der Eimer
+bush|der Busch
+butcher|der Metzger
+candle|die Kerze
+carpet|der Teppich
+castle|das Schloss, die Burg
+ceiling|die Decke (Zimmer)
+cherry|die Kirsche
+chocolate|die Schokolade
+comb|der Kamm
+comfort|der Trost; der Komfort
+complaint|die Beschwerde
+cookie|das Guetzli, der Keks
+copper|das Kupfer
+cough|husten
+counter|die Theke
+crew|die Besatzung
+cupboard|der Schrank
+curtain|der Vorhang
+cushion|das Kissen
+customs|der Zoll
+deer|das Reh, der Hirsch
+dentist|der Zahnarzt
+diary|das Tagebuch; die Agenda
+diet|die Ernährung, die Diät
+disappoint|enttäuschen
+dozen|das Dutzend
+drawer|die Schublade
+duck|die Ente
+eagle|der Adler
+elbow|der Ellbogen
+envelope|der Briefumschlag
+eyebrow|die Augenbraue
+fingernail|der Fingernagel
+flour|das Mehl
+frog|der Frosch
+garlic|der Knoblauch
+goat|die Ziege
+grape|die Traube
+hammer|der Hammer
+harbour|der Hafen`;
+const W=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');return{i,en:p[0],de:p[1]}});
+const INT=[0,1,3,7,16,35];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayNum=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
+const KEY='vok2000';
+let S={p:{},nd:0,nc:0,lim:20,dir:'ed'};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const box=i=>S.p[i]?S.p[i][0]:0;
+const due=i=>S.p[i]&&S.p[i][1]<=dayNum();
+const newLeft=()=>{const t=dayNum();if(S.nd!==t){S.nd=t;S.nc=0}return Math.max(0,S.lim-S.nc)};
+const $=id=>document.getElementById(id);
+const COL=['var(--rule)','#d8352a','#e08a2c','#c9b52a','#5fa85a','#1f7a4a'];
+
+function render(){
+  const c=[0,0,0,0,0,0];W.forEach(w=>c[box(w.i)]++);
+  const max=Math.max(...c,1);
+  const names=['Neu','Fach 1','Fach 2','Fach 3','Fach 4','Fach 5'];
+  $('kasten').innerHTML=c.map((n,k)=>`<div class="fach"><span class="num">${n}</span><div class="stapel" style="height:${Math.max(4,Math.round(n/max*130))}px;${k===0?'border-top-color:var(--mut)':''}"></div></div>`).join('');
+  $('kfoot').innerHTML=names.map(n=>`<small style="text-align:center;color:var(--mut);font-size:13px">${n}</small>`).join('');
+  const dueN=W.filter(w=>due(w.i)).length, nl=Math.min(newLeft(),c[0]);
+  const tot=dueN+nl;
+  $('today').textContent=tot?`Heute lernen · ${tot} Karten`:'Für heute fertig';
+  $('today').disabled=!tot;
+  const sure=c[3]+c[4]+c[5];
+  $('allbar').style.width=(sure/W.length*100)+'%';
+  $('allTxt').textContent=`${sure} von ${W.length} Wörtern sitzen (ab Fach 3) · ${dueN} Wiederholungen fällig · ${nl} neue Wörter heute`;
+  $('sum').textContent=`${W.length - c[0]} Wörter angefangen, ${c[5]} im letzten Fach.`;
+  let h='';
+  for(let L=0;L<20;L++){const s=W.slice(L*100,L*100+100);const g=s.filter(w=>box(w.i)>=3).length;
+    h+=`<button class="lk" data-l="${L}"><b>Lektion ${L+1}</b><span>${esc(s[0].en)} … ${esc(s[s.length-1].en)}</span><span>${g} / 100 sicher</span><div class="meter"><i style="width:${g}%"></i></div></button>`}
+  $('lek').innerHTML=h;
+  renderList();
+}
+let shown=150;
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  const r=q?W.filter(w=>w.en.toLowerCase().includes(q)||w.de.toLowerCase().includes(q)):W;
+  $('list').innerHTML=r.slice(0,shown).map(w=>{const b=box(w.i);return`<tr><td class="n">${w.i+1}</td><td><b>${esc(w.en)}</b></td><td>${esc(w.de)}</td><td class="b"><span class="dot" style="background:${COL[b]}"></span>${b?b:'neu'}</td></tr>`}).join('')||'<tr><td colspan="4">Kein Treffer.</td></tr>';
+  $('more').style.display=r.length>shown?'':'none';
+}
+
+/* Lernsitzung */
+let Q=[],pos=0,total=0,right=0,flipped=false,cur=null,mode='';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(list,m){mode=m;Q=list.map(i=>({i,d:S.dir==='mix'?(Math.random()<.5?'ed':'de'):S.dir}));total=Q.length;pos=0;right=0;$('study').classList.add('on');document.body.style.overflow='hidden';next()}
+function startToday(){
+  const d=shuffle(W.filter(w=>due(w.i)).map(w=>w.i));
+  const n=W.filter(w=>!S.p[w.i]).slice(0,newLeft()).map(w=>w.i);
+  start(d.concat(n),'today');
+}
+function startLesson(L){
+  const s=W.slice(L*100,L*100+100).map(w=>w.i);
+  let a=s.filter(i=>box(i)<5);if(!a.length)a=s;
+  start(shuffle(a).slice(0,25),'lesson');
+}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function next(){
+  $('sbar').style.width=(Math.min(pos,total)/Math.max(total,1)*100)+'%';
+  if(!Q.length){finish();return}
+  cur=Q.shift();flipped=false;
+  const w=W[cur.i],b=box(cur.i);
+  const fr=cur.d==='ed'?{l:'Englisch',t:w.en,en:1}:{l:'Deutsch',t:w.de,en:0};
+  const bk=cur.d==='ed'?{l:'Deutsch',t:w.de,s:w.en,en:0}:{l:'Englisch',t:w.en,s:w.de,en:1};
+  const spk=`<button class="speak" data-say aria-label="Aussprache anhören"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/><path d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button>`;
+  $('scnt').textContent=`${Math.min(pos+1,total)} / ${total}`;
+  $('stage').innerHTML=`<div class="kk" id="kk" tabindex="0" aria-live="polite">
+   <div class="face"><span class="lang">${fr.l}</span><span class="box">${b?'Fach '+b:'neu'}</span><div class="word">${esc(fr.t)}</div><span class="hint">Tippen zum Umdrehen</span>${fr.en?spk:''}</div>
+   <div class="face back"><span class="lang">${bk.l}</span><div class="word">${esc(bk.t)}</div><div class="small">${esc(bk.s)}</div>${spk}</div></div>`;
+  $('act').innerHTML=`<button class="show" id="flip">Antwort zeigen</button>`;
+  if(fr.en)speak(w.en);
+}
+function flip(){if(flipped)return;flipped=true;$('kk').classList.add('flip');
+  $('act').innerHTML=`<button class="no" id="no">Nicht gewusst</button><button class="yes" id="yes">Gewusst</button>`;
+  if(cur.d==='de')speak(W[cur.i].en)}
+function answer(ok){
+  const i=cur.i,t=dayNum();
+  if(!S.p[i]){const nd=dayNum();if(S.nd!==nd){S.nd=nd;S.nc=0}S.nc++}
+  if(ok){const b=Math.min(box(i)+1,5);S.p[i]=[b,t+INT[b]];right++;pos++}
+  else{S.p[i]=[1,t];Q.splice(Math.min(3,Q.length),0,cur)}
+  save();next();
+}
+function finish(){
+  $('scnt').textContent='';$('sbar').style.width='100%';
+  $('stage').innerHTML=`<div class="done"><div class="num">${right}</div><p>Karten richtig beantwortet. ${mode==='today'?'Morgen gibt es neue Wiederholungen.':'Lektion durchgearbeitet.'}</p></div>`;
+  $('act').innerHTML=`<button class="show" id="close2">Zurück zur Übersicht</button>`;
+}
+function close(){$('study').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}render()}
+
+$('limit').value=String(S.lim);$('dir').value=S.dir;
+$('limit').onchange=e=>{S.lim=+e.target.value;save();render()};
+$('dir').onchange=e=>{S.dir=e.target.value;save()};
+$('today').onclick=startToday;
+$('lek').onclick=e=>{const b=e.target.closest('.lk');if(b)startLesson(+b.dataset.l)};
+$('q').oninput=()=>{shown=150;renderList()};
+$('more').onclick=()=>{shown+=300;renderList()};
+$('close').onclick=close;
+$('study').onclick=e=>{
+  if(e.target.closest('[data-say]')){e.stopPropagation();speak(W[cur.i].en);return}
+  if(e.target.closest('#kk')||e.target.id==='flip')flip();
+  else if(e.target.id==='yes')answer(true);
+  else if(e.target.id==='no')answer(false);
+  else if(e.target.id==='close2')close();
+};
+document.addEventListener('keydown',e=>{
+  if(!$('study').classList.contains('on'))return;
+  if(e.key==='Escape')close();
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!flipped&&cur&&$('kk'))flip()}
+  else if(flipped&&(e.key==='ArrowRight'||e.key==='j'))answer(true);
+  else if(flipped&&(e.key==='ArrowLeft'||e.key==='n'))answer(false);
+});
+$('reset').onclick=()=>$('dlg').classList.add('on');
+$('dno').onclick=()=>$('dlg').classList.remove('on');
+$('dyes').onclick=()=>{S.p={};S.nc=0;save();$('dlg').classList.remove('on');render()};
+render();
+}
+</script>
+</body>
+</html>
